@@ -4980,7 +4980,9 @@ void echoCommand(client *c) {
 }
 
 void echohannaCommand(client *c) {
-    addReplyBulk(c, c->argv[1]);
+    sds response = sdsempty();
+    response = sdscatfmt(response, "echo2_%S", (sds)objectGetVal(c->argv[1]));
+    addReplyBulkSds(c, response);
 }
 
 void timeCommand(client *c) {
